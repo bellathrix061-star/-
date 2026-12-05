@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeowStream Shop - ร้านขายแอปดูหนังออนไลน์พรีเมียม</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Kanit & Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* =========================================
+           PASTEL THEME VARIABLES & CUSTOM STYLES
+           ========================================= */
+        :root {
+            --font-main: 'Kanit', 'Prompt', sans-serif;
+            /* Default Theme 1: Pastel Berry & Lavender (ชมพู-ม่วงพาสเทลละมุน) */
+            --bg-primary: #fdf4f8;
+            --bg-gradient: linear-gradient(135deg, #fff5f9 0%, #f5f0ff 50%, #fff9f2 100%);
+            --bg-secondary: rgba(255, 255, 255, 0.88);
+            --bg-card: #ffffff;
+            --bg-accent-soft: #fce7f3;
+            --text-primary: #4a2545;
+            --text-secondary: #7e5278;
+            --text-muted: #a882a2;
+            --accent-color: #f472b6;
+            --accent-hover: #ec4899;
+            --accent-gradient: linear-gradient(135deg, #f9a8d4 0%, #c084fc 100%);
+            --border-color: #f9d8e6;
+            --shadow-color: rgba(244, 114, 182, 0.14);
+            --badge-bg: #fae8ff;
+            --badge-text: #a21caf;
+        }
+
+        /* Theme 2: Pastel Mint & Sky Blue (มิ้นท์-ฟ้าพาสเทลสดใส) */
+        [data-theme="mint"] {
+            --bg-primary: #f0fdf9;
+            --bg-gradient: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 55%, #f0fdfa 100%);
+            --bg-secondary: rgba(255, 255, 255, 0.88);
+            --bg-card: #ffffff;
+            --bg-accent-soft: #dcfce7;
+            --text-primary: #1e3a3a;
+            --text-secondary: #436b6b;
+            --text-muted: #789e9e;
+            --accent-color: #34d399;
+            --accent-hover: #10b981;
+            --accent-gradient: linear-gradient(135deg, #6ee7b7 0%, #7dd3fc 100%);
+            --border-color: #cceee4;
+            --shadow-color: rgba(52, 211, 153, 0.15);
+            --badge-bg: #e0f2fe;
+            --badge-text: #0369a1;
+        }
+
+        /* Theme 3: Pastel Peach & Cream (พีช-ครีมวนิลา) */
+        [data-theme="peach"] {
+            --bg-primary: #fff8f1;
+            --bg-gradient: linear-gradient(135deg, #fff7ed 0%, #fefce8 55%, #fff1f2 100%);
+            --bg-secondary: rgba(255, 253, 250, 0.9);
+            --bg-card: #ffffff;
+            --bg-accent-soft: #ffedd5;
+            --text-primary: #573322;
+            --text-secondary: #8a5a44;
+            --text-muted: #b58972;
+            --accent-color: #fb923c;
+            --accent-hover: #f97316;
+            --accent-gradient: linear-gradient(135deg, #fdba74 0%, #fda4af 100%);
+            --border-color: #fed7aa;
+            --shadow-color: rgba(251, 146, 60, 0.15);
+            --badge-bg: #fef3c7;
+            --badge-text: #b45309;
+        }
+
+        /* Theme 4: Pastel Lavender & Lemon (ลาเวนเดอร์-เลมอน) */
+        [data-theme="lavender"] {
+            --bg-primary: #f7f4ff;
+            --bg-gradient: linear-gradient(135deg, #f5f3ff 0%, #fefce8 55%, #fdf4ff 100%);
+            --bg-secondary: rgba(255, 255, 255, 0.88);
+            --bg-card: #ffffff;
+            --bg-accent-soft: #ede9fe;
+            --text-primary: #3b2d5e;
+            --text-secondary: #68578f;
+            --text-muted: #988ab8;
+            --accent-color: #a78bfa;
+            --accent-hover: #8b5cf6;
+            --accent-gradient: linear-gradient(135deg, #c4b5fd 0%, #fde047 100%);
+            --border-color: #ddd6fe;
+            --shadow-color: rgba(167, 139, 250, 0.16);
+            --badge-bg: #fef9c3;
+            --badge-text: #854d0e;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-primary);
+            background-image: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+        }
+
+        .theme-bg-primary { background-color: var(--bg-primary); }
+        .theme-bg-secondary { background-color: var(--bg-secondary); backdrop-filter: blur(10px); }
+        .theme-bg-card { background-color: var(--bg-card); }
+        .theme-bg-soft { background-color: var(--bg-accent-soft); }
+        .theme-text-primary { color: var(--text-primary); }
+        .theme-text-secondary { color: var(--text-secondary); }
+        .theme-text-muted { color: var(--text-muted); }
+        .theme-border { border-color: var(--border-color); }
+        .theme-accent-text { color: var(--accent-hover); }
+        .theme-badge {
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+        }
+
+        .theme-btn-primary {
+            background: var(--accent-gradient);
+            color: #3b1d36;
+            font-weight: 600;
+            box-shadow: 0 4px 14px var(--shadow-color);
+            transition: all 0.25s ease;
+        }
+        [data-theme="mint"] .theme-btn-primary {
+            color: #133838;
+        }
+        [data-theme="peach"] .theme-btn-primary {
+            color: #4a2514;
+        }
+        [data-theme="lavender"] .theme-btn-primary {
+            color: #2e1f54;
+        }
+        .theme-btn-primary:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.04);
+        }
+
+        /* Theme 2: Cyberpunk Neon Dark */
+        [data-theme="cyberpunk"] {
+            --bg-primary: #0b0c14;
+            --bg-secondary: #131524;
+            --bg-card: #191c30;
+            --bg-accent-soft: #232742;
+            --text-primary: #f0f4ff;
+            --text-secondary: #a5b4fc;
+            --text-muted: #64748b;
+            --accent-color: #00f0ff;
+            --accent-hover: #00c8d6;
+            --accent-gradient: linear-gradient(135deg, #00f0ff 0%, #b537f2 100%);
+            --border-color: #2e3459;
+            --shadow-color: rgba(0, 240, 255, 0.2);
+            --badge-bg: rgba(0, 240, 255, 0.15);
+            --badge-text: #00f0ff;
+        }
+
+        /* Theme 3: Luxury VIP Gold */
+        [data-theme="luxury"] {
+            --bg-primary: #12100e;
+            --bg-secondary: #1c1915;
+            --bg-card: #24201a;
+            --bg-accent-soft: #332c22;
+            --text-primary: #fbf6eb;
+            --text-secondary: #d4c4a8;
+            --text-muted: #8c7d65;
+            --accent-color: #eab308;
+            --accent-hover: #ca8a04;
+            --accent-gradient: linear-gradient(135deg, #fde047 0%, #ca8a04 100%);
+            --border-color: #423928;
+            --shadow-color: rgba(234, 179, 8, 0.2);
+            --badge-bg: rgba(234, 179, 8, 0.18);
+            --badge-text: #fde047;
+        }
+
+        /* Theme 4: Clean Minimalist */
+        [data-theme="minimal"] {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --bg-accent-soft: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --accent-color: #3b82f6;
+            --accent-hover: #2563eb;
+            --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            --border-color: #e2e8f0;
+            --shadow-color: rgba(15, 23, 42, 0.08);
+            --badge-bg: #eff6ff;
+            --badge-text: #2563eb;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+        }
+
+        .theme-bg-primary { background-color: var(--bg-primary); }
+        .theme-bg-secondary { background-color: var(--bg-secondary); }
+        .theme-bg-card { background-color: var(--bg-card); }
+        .theme-bg-soft { background-color: var(--bg-accent-soft); }
+        .theme-text-primary { color: var(--text-primary); }
+        .theme-text-secondary { color: var(--text-secondary); }
+        .theme-text-muted { color: var(--text-muted); }
+        .theme-border { border-color: var(--border-color); }
+        .theme-accent-text { color: var(--accent-color); }
+        .theme-badge {
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+        }
+
+        .theme-btn-primary {
+            background: var(--accent-gradient);
+            color: #ffffff;
+            box-shadow: 0 4px 15px var(--shadow-color);
+            transition: all 0.25s ease;
+        }
+        [data-theme="cyberpunk"] .theme-btn-primary,
+        [data-theme="luxury"] .theme-btn-primary {
+            color: #0b0c14;
+            font-weight: 600;
+        }
+        .theme-btn-primary:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+        .theme-btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .theme-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 24px var(--shadow-color);
+            transition: all 0.3s ease;
+        }
+        .theme-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 999px;
+        }
+
+        /* Marquee Animation */
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 22s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* Floating Cat Bounce */
+        @keyframes floatCat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(3deg); }
+        }
+        .animate-cat {
+            animation: floatCat 3s ease-in-out infinite;
+        }
+
+        /* Modal Backdrop */
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(5px);
+        }
+    </style>
+</head>
+<body data-theme="berry" class="min-h-screen flex flex-col">
+
+    <!-- Top Announcement Bar -->
+    <div class="theme-bg-soft border-b theme-border py-1.5 px-4 overflow-hidden relative z-30">
+        <div class="max-w-7xl mx-auto flex items-center gap-3">
+            <span class="theme-badge text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0 flex items-center gap-1">
+                <i class="fa-solid fa-bullhorn"></i> ประกาศ
+            </span>
+            <div class="overflow-hidden w-full">
+                <p id="shopAnnouncementText" class="text-sm font-medium theme-text-primary animate-marquee">
+                    ยินดีต้อนรับสู่ MeowStream Shop! สมัครสมาชิกวันนี้สะสมยอดซื้ออัปยศรับส่วนลดสูงสุด 15% ตลอดชีพ ส่งรหัสอัตโนมัติ 24 ชม. 🐾✨
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navbar -->
+    <header class="theme-bg-secondary border-b theme-border sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+            <!-- Brand Logo -->
+            <div onclick="switchView('shop')" class="flex items-center gap-2.5 cursor-pointer group">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl theme-btn-primary flex items-center justify-center text-xl sm:text-2xl shadow-md animate-cat">
+                    <i class="fa-solid fa-cat"></i>
+                </div>
+                <div>
+                    <h1 id="navShopName" class="text-lg sm:text-2xl font-bold tracking-tight theme-text-primary flex items-center gap-1.5">
+                        MeowStream Shop
+                    </h1>
+                    <p class="text-[11px] sm:text-xs theme-text-secondary hidden sm:block">ศูนย์รวมแอปดูหนังพรีเมียม ส่งไว 24 ชม.</p>
+                </div>
+            </div>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-3">
+                <!-- Theme Switcher Dropdown -->
+                <div class="relative">
+                    <button id="themeMenuBtn" onclick="toggleDropdown('themeDropdown')" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl theme-bg-soft theme-text-primary border theme-border hover:opacity-90 flex items-center gap-2 text-sm font-medium transition">
+                        <i class="fa-solid fa-palette theme-accent-text"></i>
+                        <span class="hidden md:inline">เปลี่ยนธีม</span>
+                    </button>
+                    <div id="themeDropdown" class="hidden absolute right-0 mt-2 w-64 rounded-2xl theme-bg-card border theme-border shadow-2xl p-2 z-50">
+                        <div class="px-3 py-1.5 text-xs font-semibold theme-text-muted uppercase">เลือกธีมพาสเทลของร้าน 🎀</div>
+                        <button onclick="setTheme('berry')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-pink-500/10 flex items-center justify-between text-sm font-medium theme-text-primary">
+                            <span class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-gradient-to-r from-[#f9a8d4] to-[#c084fc] inline-block border border-white shadow-sm"></span> ชมพู-ม่วงพาสเทลละมุน</span>
+                            <i class="fa-solid fa-check theme-accent-text theme-check hidden" data-theme-check="berry"></i>
+                        </button>
+                        <button onclick="setTheme('mint')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-emerald-500/10 flex items-center justify-between text-sm font-medium theme-text-primary">
+                            <span class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-gradient-to-r from-[#6ee7b7] to-[#7dd3fc] inline-block border border-white shadow-sm"></span> มิ้นท์-ฟ้าพาสเทลสดใส</span>
+                            <i class="fa-solid fa-check theme-accent-text theme-check hidden" data-theme-check="mint"></i>
+                        </button>
+                        <button onclick="setTheme('peach')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-orange-500/10 flex items-center justify-between text-sm font-medium theme-text-primary">
+                            <span class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-gradient-to-r from-[#fdba74] to-[#fda4af] inline-block border border-white shadow-sm"></span> พีช-ครีมวนิลา</span>
+                            <i class="fa-solid fa-check theme-accent-text theme-check hidden" data-theme-check="peach"></i>
+                        </button>
+                        <button onclick="setTheme('lavender')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-purple-500/10 flex items-center justify-between text-sm font-medium theme-text-primary">
+                            <span class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-gradient-to-r from-[#c4b5fd] to-[#fde047] inline-block border border-white shadow-sm"></span> ลาเวนเดอร์-เลมอน</span>
+                            <i class="fa-solid fa-check theme-accent-text theme-check hidden" data-theme-check="lavender"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Orders / Vault Button -->
+                <button onclick="openVaultModal()" class="relative p-2.5 sm:px-3.5 sm:py-2 rounded-xl theme-bg-soft theme-text-primary border theme-border hover:opacity-90 flex items-center gap-2 text-sm font-medium transition" title="กล่องรับรหัส / ประวัติสั่งซื้อ">
+                    <i class="fa-solid fa-key theme-accent-text"></i>
+                    <span class="hidden lg:inline">กล่องรับรหัส</span>
+                    <span id="vaultBadgeCount" class="hidden absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-emerald-400 text-emerald-950 text-[10px] font-bold flex items-center justify-center shadow-sm">0</span>
+                </button>
+
+                <!-- Cart Button -->
+                <button onclick="openCartModal()" class="relative p-2.5 sm:px-3.5 sm:py-2 rounded-xl theme-bg-soft theme-text-primary border theme-border hover:opacity-90 flex items-center gap-2 text-sm font-medium transition">
+                    <i class="fa-solid fa-basket-shopping theme-accent-text"></i>
+                    <span class="hidden md:inline">ตะกร้า</span>
+                    <span id="cartCountBadge" class="w-5 h-5 rounded-full theme-btn-primary text-[11px] font-bold flex items-center justify-center">0</span>
+                </button>
+
+                <!-- User Profile / Auth Button -->
+                <div id="navUserSection">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+
+                <!-- Admin Button -->
+                <button onclick="openAdminAccess()" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl border border-amber-300 bg-amber-100 text-amber-900 hover:bg-amber-200 flex items-center gap-1.5 text-sm font-semibold transition shadow-sm" title="ตั้งค่าระบบ / แอดมิน">
+                    <i class="fa-solid fa-shield-cat text-amber-600"></i>
+                    <span class="hidden sm:inline">แอดมิน</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ==================== VIEW 1: CUSTOMER STOREFRONT ==================== -->
+        <div id="shopView" class="space-y-8">
+            
+            <!-- Customer Rank & Status Banner -->
+            <section class="theme-card rounded-3xl p-5 sm:p-7 relative overflow-hidden">
+                <div class="absolute -right-8 -bottom-8 text-9xl opacity-5 pointer-events-none">
+                    <i class="fa-solid fa-paw"></i>
+                </div>
+                <div id="memberDashboardBanner">
+                    <!-- Populated by JS based on login status -->
+                </div>
+            </section>
+
+            <!-- Rank Tiers Info Strip -->
+            <section>
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-base sm:text-lg font-bold theme-text-primary flex items-center gap-2">
+                        <i class="fa-solid fa-crown theme-accent-text"></i> ระดับยศสมาชิก & สิทธิพิเศษส่วนลดอัตโนมัติ
+                    </h2>
+                    <span class="text-xs theme-text-muted">อัปเกรดอัตโนมัติเมื่อมียอดซื้อสะสมถึงกำหนด</span>
+                </div>
+                <div id="rankCardsContainer" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <!-- Rendered dynamically from Rank Config -->
+                </div>
+            </section>
+
+            <!-- Category Filter & Search -->
+            <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+                    <button onclick="filterCategory('all')" class="cat-filter-btn active px-4 py-2 rounded-xl text-sm font-semibold theme-btn-primary shrink-0" data-cat="all">
+                        ทั้งหมด
+                    </button>
+                    <button onclick="filterCategory('movie')" class="cat-filter-btn px-4 py-2 rounded-xl text-sm font-medium theme-bg-card border theme-border theme-text-primary shrink-0" data-cat="movie">
+                        🎬 ดูหนัง / ซีรีส์
+                    </button>
+                    <button onclick="filterCategory('music')" class="cat-filter-btn px-4 py-2 rounded-xl text-sm font-medium theme-bg-card border theme-border theme-text-primary shrink-0" data-cat="music">
+                        🎵 ฟังเพลง / YouTube
+                    </button>
+                    <button onclick="filterCategory('anime')" class="cat-filter-btn px-4 py-2 rounded-xl text-sm font-medium theme-bg-card border theme-border theme-text-primary shrink-0" data-cat="anime">
+                        🌸 การ์ตูน / อนิเมะ
+                    </button>
+                </div>
+
+                <div class="relative w-full sm:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 theme-text-muted text-sm"></i>
+                    <input type="text" id="searchProductInput" oninput="renderProducts()" placeholder="ค้นหาแอป เช่น Netflix, Disney+..." 
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl theme-bg-card border theme-border theme-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-pink-400">
+                </div>
+            </section>
+
+            <!-- Products Grid -->
+            <section>
+                <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                    <!-- Products rendered via JS -->
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== VIEW 2: ADMIN PANEL ==================== -->
+        <div id="adminView" class="hidden space-y-6">
+            <!-- Admin Header Bar -->
+            <div class="theme-card rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border-2 border-amber-500/40">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 text-slate-950 flex items-center justify-center text-2xl shadow-lg">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h2 class="text-xl font-bold theme-text-primary">ระบบจัดการหลังบ้าน MeowStream</h2>
+                            <span id="activeAdminBadge" class="px-3 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-500 border border-amber-500/30">
+                                แอดมินคนที่ 1
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm theme-text-secondary">แก้ไขข้อมูลแล้วบันทึกลงระบบและแสดงผลหน้าร้านทันที 100%</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button onclick="switchAdminOperator()" class="px-4 py-2.5 rounded-xl theme-bg-soft border theme-border text-sm font-semibold theme-text-primary hover:opacity-80 flex items-center gap-2">
+                        <i class="fa-solid fa-repeat text-amber-500"></i> สลับแอดมิน (2 คน)
+                    </button>
+                    <button onclick="switchView('shop')" class="px-4 py-2.5 rounded-xl theme-btn-primary text-sm font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-store"></i> กลับหน้าร้านค้า
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Stats Summary -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="adminStatsGrid">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Admin Navigation Tabs -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">
+                <button onclick="switchAdminTab('products')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold theme-btn-primary shrink-0" data-tab="products">
+                    <i class="fa-solid fa-box-open mr-1.5"></i> จัดการสินค้า & สต็อกรหัส
+                </button>
+                <button onclick="switchAdminTab('members')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-medium theme-bg-card border theme-border theme-text-primary shrink-0" data-tab="members">
+                    <i class="fa-solid fa-users-gear mr-1.5"></i> จัดการสมาชิก & ปรับยศ
+                </button>
+                <button onclick="switchAdminTab('orders')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-medium theme-bg-card border theme-border theme-text-primary shrink-0" data-tab="orders">
+                    <i class="fa-solid fa-receipt mr-1.5"></i> ประวัติออเดอร์ทั้งหมด
+                </button>
+                <button onclick="switchAdminTab('settings')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-medium theme-bg-card border theme-border theme-text-primary shrink-0" data-tab="settings">
+                    <i class="fa-solid fa-sliders mr-1.5"></i> ตั้งค่าร้าน & แอดมิน 2 คน
+                </button>
+            </div>
+
+            <!-- Tab 1: Products Management -->
+            <div id="adminTab-products" class="admin-tab-content theme-card rounded-3xl p-5 sm:p-6 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b theme-border pb-4">
+                    <div>
+                        <h3 class="text-lg font-bold theme-text-primary">รายการแอปสตรีมมิ่งและสต็อกรหัสพร้อมส่ง</h3>
+                        <p class="text-xs theme-text-secondary">เพิ่มสินค้าใหม่ ปรับราคาแพ็กเกจ หรือเติมสต็อกรหัสบัญชีเข้าใช้งาน</p>
+                    </div>
+                    <button onclick="openProductEditorModal()" class="theme-btn-primary px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 self-start">
+                        <i class="fa-solid fa-plus"></i> เพิ่มแอปสตรีมมิ่งใหม่
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b theme-border text-xs uppercase theme-text-muted">
+                                <th class="py-3 px-3">แอปพลิเคชัน</th>
+                                <th class="py-3 px-3">หมวดหมู่</th>
+                                <th class="py-3 px-3">แพ็กเกจ & ราคา</th>
+                                <th class="py-3 px-3">สต็อกคงเหลือ</th>
+                                <th class="py-3 px-3 text-right">จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminProductsTableBody" class="divide-y theme-border text-sm">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tab 2: Members & Rank Override -->
+            <div id="adminTab-members" class="admin-tab-content hidden theme-card rounded-3xl p-5 sm:p-6 space-y-5">
+                <div class="border-b theme-border pb-4">
+                    <h3 class="text-lg font-bold theme-text-primary">รายชื่อสมาชิกและปรับยศลูกค้าด้วยตนเอง (Manual Rank Override)</h3>
+                    <p class="text-xs theme-text-secondary">แอดมินสามารถเลื่อนยศ ปลดยศ หรือปรับยอดซื้อสะสมของลูกค้าแต่ละคนได้ทันที</p>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b theme-border text-xs uppercase theme-text-muted">
+                                <th class="py-3 px-3">ชื่อผู้ใช้ / อีเมล</th>
+                                <th class="py-3 px-3">ยอดซื้อสะสม</th>
+                                <th class="py-3 px-3">ยศปัจจุบัน</th>
+                                <th class="py-3 px-3">ปรับยศด่วน (Override)</th>
+                                <th class="py-3 px-3 text-right">ปรับยอดซื้อ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminMembersTableBody" class="divide-y theme-border text-sm">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tab 3: All Orders -->
+            <div id="adminTab-orders" class="admin-tab-content hidden theme-card rounded-3xl p-5 sm:p-6 space-y-5">
+                <div class="border-b theme-border pb-4">
+                    <h3 class="text-lg font-bold theme-text-primary">ประวัติคำสั่งซื้อทั้งหมดในระบบ</h3>
+                    <p class="text-xs theme-text-secondary">ตรวจสอบรายการสั่งซื้อ ส่วนลดตามยศ และรหัสที่ระบบจัดส่งให้ลูกค้า</p>
+                </div>
+                <div id="adminOrdersList" class="space-y-3">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Tab 4: Store & 2-Admin Settings -->
+            <div id="adminTab-settings" class="admin-tab-content hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- General & Payment Settings -->
+                    <div class="theme-card rounded-3xl p-5 sm:p-6 space-y-4">
+                        <h3 class="text-lg font-bold theme-text-primary flex items-center gap-2 border-b theme-border pb-3">
+                            <i class="fa-solid fa-store theme-accent-text"></i> ตั้งค่าข้อมูลร้านค้าและธีมพาสเทล
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold theme-text-secondary mb-1">ชื่อร้านค้า</label>
+                                <input type="text" id="setShopName" class="w-full px-3.5 py-2.5 rounded-xl theme-bg-soft border theme-border theme-text-primary text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold theme-text-secondary mb-1">ธีมพาสเทลหลักของร้าน</label>
+                                <select id="setDefaultTheme" class="w-full px-3.5 py-2.5 rounded-xl theme-bg-soft border theme-border theme-text-primary text-sm">
+                                    <option value="berry">🌸 ชมพู-ม่วงพาสเทลละมุน (Berry & Lavender)</option>
+                                    <option value="mint">🌿 มิ้นท์-ฟ้าพาสเทลสดใส (Mint & Sky Blue)</option>
+                                    <option value="peach">🍑 พีช-ครีมวนิลา (Peach & Cream)</option>
+                                    <option value="lavender">🍋 ลาเวนเดอร์-เลมอน (Lavender & Lemon)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold theme-text-secondary mb-1">ข้อความประกาศวิ่งด้านบนเว็บ</label>
+                            <input type="text" id="setAnnouncement" class="w-full px-3.5 py-2.5 rounded-xl theme-bg-soft border theme-border theme-text-primary text-sm">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold theme-text-secondary mb-1">เบอร์พร้อมเพย์ (PromptPay)</label>
+                                <input type="text" id="setPromptPay" class="w-full px-3.5 py-2.5 rounded-xl theme-bg-soft border theme-border theme-text-primary text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold theme-text-secondary mb-1">ชื่อบัญชีรับเงิน</label>
+                                <input type="text" id="setBankAccountName" class="w-full px-3.5 py-2.5 rounded-xl theme-bg-soft border theme-border theme-text-primary text-sm">
+                            </div>
+                        </div>
+
+                        <h4 class="text-sm font-bold theme-text-primary pt-2">ตั้งค่าส่วนลด (%) และยอดสะสมแต่ละยศ</h4>
+                        <div id="adminRankSettingsList" class="space-y-2.5">
+                            <!-- Rank inputs rendered by JS -->
+                        </div>
+
+                        <button onclick="saveStoreSettings()" class="w-full theme-btn-primary py-3 rounded-xl font-semibold text-sm mt-2">
+                            <i class="fa-solid fa-floppy-disk mr-1.5"></i> บันทึกการตั้งค่าร้านค้าทั้งหมด
+                        </button>
+                    </div>
+
+                    <!-- 2 Admins Management & Activity Log -->
+                    <div class="theme-card rounded-3xl p-5 sm:p-6 space-y-4">
+                        <h3 class="text-lg font-bold theme-text-primary flex items-center gap-2 border-b theme-border pb-3">
+                            <i class="fa-solid fa-users-rectangle text-amber-500"></i> ตั้งค่าแอดมินดูแลเว็บไซต์ (2 คน)
+                        </h3>
+                        <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs theme-text-primary flex items-center justify-between">
+                            <span><i class="fa-solid fa-lock text-amber-500 mr-1.5"></i> รหัสผ่านกลางเข้าสู่ระบบแอดมิน:</span>
+                            <span class="font-mono font-bold text-base text-amber-500">180244</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                        <label class="block text-xs font-semibold theme-text-secondary mb-1">สีธีมพาสเทลการ์ด (Hex)</label>
+                        <input type="color" id="editProdColor" value="#f472b6" class="w-full h-10 rounded-xl theme-bg-soft border theme-border cursor-pointer">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold theme-text-secondary mb-1">ป้ายกำกับแนะนำ (Badge)</label>
+                        <input type="text" id="editProdBadge" placeholder="เช่น ขายดีอันดับ 1" class="w-full px-3 py-2 rounded-xl theme-bg-soft border theme-border theme-text-primary">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold theme-text-secondary mb-1">รายละเอียดจุดเด่นสินค้า</label>
+                    <input type="text" id="editProdDesc" required placeholder="เช่น คมชัด 4K HDR พากย์ไทยครบ จอส่วนตัวไม่ชนใคร" class="w-full px-3 py-2 rounded-xl theme-bg-soft border theme-border theme-text-primary">
+                </div>
+
+                <div class="p-3 rounded-2xl theme-bg-soft border theme-border space-y-2">
+                    <div class="text-xs font-bold theme-text-primary">ตั้งค่าราคาแพ็กเกจ (บาท)</div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="text-[11px] theme-text-muted">รายวัน (1 วัน - หารจอ)</label>
+                            <input type="number" id="price1d" required min="1" value="19" class="w-full px-2.5 py-1.5 rounded-lg theme-bg-card border theme-border theme-text-primary">
+                        </div>
+                        <div>
+                            <label class="text-[11px] theme-text-muted">รายสัปดาห์ (7 วัน - หารจอ)</label>
+                            <input type="number" id="price7d" required min="1" value="59" class="w-full px-2.5 py-1.5 rounded-lg theme-bg-card border theme-border theme-text-primary">
+                        </div>
+                        <div>
+                            <label class="text-[11px] theme-text-muted">รายเดือน (30 วัน - หารจอ)</label>
+                            <input type="number" id="price30d" required min="1" value="129" class="w-full px-2.5 py-1.5 rounded-lg theme-bg-card border theme-border theme-text-primary">
+                        </div>
+                        <div>
+                            <label class="text-[11px] theme-text-muted">รายเดือน (30 วัน - จอส่วนตัว VIP)</label>
+                            <input type="number" id="price30dPrivate" required min="1" value="299" class="w-full px-2.5 py-1.5 rounded-lg theme-bg-card border theme-border theme-text-primary">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold theme-text-secondary mb-1">
+                        สต็อกรหัสบัญชีพร้อมส่ง (บรรทัดละ 1 รหัส เช่น <span class="font-mono">Email: user@mail.com | Pass: 1234 | จอ 1</span>)
+                    </label>
+                    <textarea id="editProdStock" rows="4" class="w-full px-3 py-2 rounded-xl theme-bg-soft border theme-border theme-text-primary font-mono text-xs" placeholder="ใส่รหัสพร้อมส่งบรรทัดละ 1 รายการ..."></textarea>
+                </div>
+
+                <button type="submit" class="w-full theme-btn-primary py-3 rounded-xl font-bold">
+                    บันทึกข้อมูลสินค้า
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- =====================================================================
+         APPLICATION LOGIC (100% Functional with LocalStorage)
+         ===================================================================== -->
+    <script>
+        /* ---------------------------------------------------------------------
+           1. INITIAL DEFAULT DATA & STATE MANAGEMENT (PASTEL EDITION)
+           --------------------------------------------------------------------- */
+        const STORAGE_KEY = 'MEOWSTREAM_SHOP_PASTEL_V2';
+        const ADMIN_PASSCODE = '180244';
+
+        const DEFAULT_DATA = {
+            theme: 'berry',
+            settings: {
+                shopName: 'MeowStream Shop',
+                announcement: 'ยินดีต้อนรับสู่ MeowStream Shop! สมัครสมาชิกวันนี้สะสมยอดซื้ออัปยศรับส่วนลดสูงสุด 15% ตลอดชีพ ส่งรหัสอัตโนมัติ 24 ชม. 🐾✨',
+                promptPay: '089-999-8888',
+                bankAccountName: 'บจก. เหมียวสตรีม ช็อป ออนไลน์'
+            },
+            admins: {
+                admin1: { name: 'แอดมินมีมี่ (Admin 1)', role: 'ดูแลระบบ & การเงิน' },
+                admin2: { name: 'แอดมินโมจิ (Admin 2)', role: 'เติมสต็อก & บริการลูกค้า' }
+            },
+            ranks: [
+                { id: 'kitten', name: 'ลูกแมวเริ่มต้น', icon: '🐱', minSpend: 0, discount: 0, color: '#94a3b8', pastelBg: '#f1f5f9', pastelText: '#475569' },
+                { id: 'orange', name: 'แมวส้มจอมซน', icon: '🐈', minSpend: 500, discount: 5, color: '#fb923c', pastelBg: '#ffedd5', pastelText: '#9a3412' },
+                { id: 'siamese', name: 'แมววิเชียรมาศ', icon: '🐈‍⬛', minSpend: 1500, discount: 10, color: '#a78bfa', pastelBg: '#ede9fe', pastelText: '#5b21b6' },
+                { id: 'king', name: 'ราชาแมว VIP', icon: '👑', minSpend: 3000, discount: 15, color: '#f472b6', pastelBg: '#fce7f3', pastelText: '#9d174d' }
+            ],
+            products: [
+                {
+                    id: 'prod_netflix',
+                    name: 'Netflix 4K Ultra HD',
+                    category: 'movie',
+                    color: '#fda4af',
+                    colorEnd: '#f472b6',
+                    icon: 'fa-solid fa-film',
+                    badge: '🔥 ขายดีอันดับ 1',
+                    description: 'ความคมชัดสูงสุด 4K HDR รองรับพากย์ไทยและซับไทยครบทุกเรื่อง ดูได้ทั้งทีวี มือถือ และคอมพิวเตอร์',
+                    packages: [
+                        { id: 'p1', label: '1 วัน (หารจอ)', price: 25 },
+                        { id: 'p2', label: '7 วัน (หารจอ)', price: 69 },
+                        { id: 'p3', label: '30 วัน (หารจอ)', price: 139 },
+                        { id: 'p4', label: '30 วัน (จอส่วนตัว VIP)', price: 349 }
+                    ],
+                    stockCodes: [
+                        'Email: nf.meow01@meowstream.vip | Pass: Meow#4K88 | โปรไฟล์: จอ 1 (PIN: 1111)',
+                        'Email: nf.meow02@meowstream.vip | Pass: Meow#4K99 | โปรไฟล์: จอ 2 (PIN: 2222)',
+                        'Email: nf.meow03@meowstream.vip | Pass: Meow#4K77 | โปรไฟล์: จอ 3 (PIN: 3333)',
+                        'Email: nf.meow04@meowstream.vip | Pass: Meow#4K55 | โปรไฟล์: จอ 4 (PIN: 4444)',
+                        'Email: nf.meow05@meowstream.vip | Pass: Meow#4K12 | โปรไฟล์: จอ 1 (PIN: 1234)'
+                    ]
+                },
+                {
+                    id: 'prod_disney',
+                    name: 'Disney+ Hotstar',
+                    category: 'movie',
+                    color: '#93c5fd',
+                    colorEnd: '#a5b4fc',
+                    icon: 'fa-solid fa-wand-magic-sparkles',
+                    badge: '✨ มาร์เวล & ดิสนีย์ครบ',
+                    description: 'รวมจักรวาล Marvel, Star Wars, Pixar และซีรีส์เกาหลีสุดเอ็กซ์คลูซีฟ คมชัดระดับ 4K IMAX',
+                    packages: [
+                        { id: 'p1', label: '1 วัน (หารจอ)', price: 19 },
+                        { id: 'p2', label: '7 วัน (หารจอ)', price: 49 },
+                        { id: 'p3', label: '30 วัน (หารจอ)', price: 99 },
+                        { id: 'p4', label: '1 ปี (บัญชีส่วนตัว)', price: 790 }
+                    ],
+                    stockCodes: [
+                        'เบอร์ล็อกอิน: 091-111-2233 (ทักรับ OTP อัตโนมัติรหัส: 884210)',
+                        'เบอร์ล็อกอิน: 091-222-3344 (ทักรับ OTP อัตโนมัติรหัส: 559102)',
+                        'เบอร์ล็อกอิน: 091-333-4455 (ทักรับ OTP อัตโนมัติรหัส: 331948)',
+                        'เบอร์ล็อกอิน: 091-444-5566 (ทักรับ OTP อัตโนมัติรหัส: 772819)'
+                    ]
+                },
+                {
+                    id: 'prod_youtube',
+                    name: 'YouTube Premium + Music',
+                    category: 'music',
+                    color: '#fecdd3',
+                    colorEnd: '#fdba74',
+                    icon: 'fa-brands fa-youtube',
+                    badge: '⚡ ต่อเมลเดิมได้',
+                    description: 'ดูวิดีโอไร้โฆษณาคั่น เล่นพื้นหลังขณะปิดหน้าจอได้ พร้อมฟังเพลงเต็มอิ่มผ่าน YouTube Music',
+                    packages: [
+                        { id: 'p1', label: '30 วัน (ส่งคำเชิญ Family)', price: 59 },
+                        { id: 'p2', label: '90 วัน (ส่งคำเชิญ Family)', price: 159 },
+                        { id: 'p3', label: '30 วัน (บัญชีพร้อมใช้)', price: 75 },
+                        { id: 'p4', label: '1 ปี (ต่ออายุอัตโนมัติ)', price: 590 }
+                    ],
+                    stockCodes: [
+                        'ลิงก์เข้าร่วม Family: https://youtube.com/family/invite/MEOW991A',
+                        'ลิงก์เข้าร่วม Family: https://youtube.com/family/invite/MEOW992B',
+                        'ลิงก์เข้าร่วม Family: https://youtube.com/family/invite/MEOW993C',
+                        'Email: yt.vip01@meowstream.vip | Pass: YtMeow@2026'
+                    ]
+                },
+                {
+                    id: 'prod_max',
+                    name: 'Max (HBO Max) Ultimate',
+                    category: 'movie',
+                    color: '#c4b5fd',
+                    colorEnd: '#818cf8',
+                    icon: 'fa-solid fa-dragon',
+                    badge: '🐉 House of the Dragon',
+                    description: 'รับชมซีรีส์ระดับโลกจาก HBO, Warner Bros., DC และภาพยนตร์ฟอร์มยักษ์พากย์ไทย',
+                    packages: [
+                        { id: 'p1', label: '7 วัน (หารจอ)', price: 45 },
+                        { id: 'p2', label: '30 วัน (หารจอ)', price: 89 },
+                        { id: 'p3', label: '30 วัน (จอส่วนตัว)', price: 199 }
+                    ],
+                    stockCodes: [
+                        'Email: hbo.meow1@meowstream.vip | Pass: Dragon#99 | โปรไฟล์: Meow 1',
+                        'Email: hbo.meow2@meowstream.vip | Pass: Dragon#88 | โปรไฟล์: Meow 2',
+                        'Email: hbo.meow3@meowstream.vip | Pass: Dragon#77 | โปรไฟล์: Meow 3'
+                    ]
+                },
+                {
+                    id: 'prod_bilibili',
+                    name: 'Bilibili Premium อนิเมะ',
+                    category: 'anime',
+                    color: '#fbcfe8',
+                    colorEnd: '#f9a8d4',
+                    icon: 'fa-solid fa-tv',
+                    badge: '🌸 สายอนิเมะห้ามพลาด',
+                    description: 'ดูอนิเมะถูกลิขสิทธิ์ซับไทยไวที่สุด ภาพคมชัด 1080P+ 60FPS ไม่มีโฆษณาคั่น',
+                    packages: [
+                        { id: 'p1', label: '7 วัน (หารจอ)', price: 29 },
+                        { id: 'p2', label: '30 วัน (หารจอ)', price: 59 },
+                        { id: 'p3', label: '30 วัน (บัญชีส่วนตัว)', price: 119 }
+                    ],
+                    stockCodes: [
+                        'Email: bili01@meowstream.vip | Pass: AnimeCat@11',
+                        'Email: bili02@meowstream.vip | Pass: AnimeCat@22',
+                        'Email: bili03@meowstream.vip | Pass: AnimeCat@33'
+                    ]
+                },
+                {
+                    id: 'prod_spotify',
+                    name: 'Spotify Premium Individual',
+                    category: 'music',
+                    color: '#86efac',
+                    colorEnd: '#6ee7b7',
+                    icon: 'fa-brands fa-spotify',
+                    badge: '🎧 เสียงคมชัดสูงสุด',
+                    description: 'ฟังเพลงสากลและเพลงไทยนับล้านเพลงแบบไม่มีโฆษณา ดาวน์โหลดฟังออฟไลน์ได้',
+                    packages: [
+                        { id: 'p1', label: '30 วัน (อัปเกรดบัญชีเดิม)', price: 65 },
+                        { id: 'p2', label: '90 วัน (อัปเกรดบัญชีเดิม)', price: 179 },
+                        { id: 'p3', label: '1 ปี (บัญชีส่วนตัว)', price: 550 }
+                    ],
+                    stockCodes: [
+                        'Invite Link: https://spotify.com/th/family/join/MEOW771',
+                        'Invite Link: https://spotify.com/th/family/join/MEOW772',
+                        'Invite Link: https://spotify.com/th/family/join/MEOW773'
+                    ]
+                },
+                {
+                    id: 'prod_iqiyi',
+                    name: 'iQIYI VIP Standard / 4K',
+                    category: 'movie',
+                    color: '#a7f3d0',
+                    colorEnd: '#5eead4',
+                    icon: 'fa-solid fa-clapperboard',
+                    badge: '🐼 ซีรีส์จีนพากย์ไทย',
+                    description: 'ฟินกับซีรีส์จีนยอดฮิต วาไรตี้ และอนิเมะพากย์ไทยครบทุกตอน ดูล่วงหน้าก่อนใคร',
+                    packages: [
+                        { id: 'p1', label: '7 วัน (หารจอ)', price: 29 },
+                        { id: 'p2', label: '30 วัน (หารจอ)', price: 55 },
+                        { id: 'p3', label: '30 วัน (บัญชีส่วนตัว)', price: 119 }
+                    ],
+                    stockCodes: [
+                        'Email: iqiyi01@meowstream.vip | Pass: PandaMeow#01',
+                        'Email: iqiyi02@meowstream.vip | Pass: PandaMeow#02',
+                        'Email: iqiyi03@meowstream.vip | Pass: PandaMeow#03'
+                    ]
+                },
+                {
+                    id: 'prod_viu',
+                    name: 'Viu Premium ซีรีส์เกาหลี',
+                    category: 'movie',
+                    color: '#fde68a',
+                    colorEnd: '#fdba74',
+                    icon: 'fa-solid fa-heart',
+                    badge: '💛 ซับไทยไวสุด 8 ชม.',
+                    description: 'ดูซีรีส์เกาหลีและวาไรตี้เกาหลีซับไทยถูกลิขสิทธิ์ ไม่มีโฆษณาคั่น คมชัด Full HD',
+                    packages: [
+                        { id: 'p1', label: '7 วัน (หารจอ)', price: 25 },
+                        { id: 'p2', label: '30 วัน (หารจอ)', price: 49 },
+                        { id: 'p3', label: '30 วัน (บัญชีส่วนตัว)', price: 99 }
+                    ],
+                    stockCodes: [
+                        'Email: viu01@meowstream.vip | Pass: ViuCat@2026',
+                        'Email: viu02@meowstream.vip | Pass: ViuCat@2027',
+                        'Email: viu03@meowstream.vip | Pass: ViuCat@2028'
+                    ]
+                }
+            ],
+            users: [
+                {
+                    id: 'demo_new',
+                    name: 'น้องเหมียวลูกแมว (Demo)',
+                    email: 'kitten@meow.com',
+                    password: '123',
+                    totalSpent: 150,
+                    manualRankId: null
+                },
+                {
+                    id: 'demo_vip',
+                    name: 'คุณชายวิเชียรมาศ (Demo)',
+                    email: 'vip@meow.com',
+                    password: '123',
+                    totalSpent: 1850,
+                    manualRankId: null
+                }
+            ],
+            orders: [
+                {
+                    id: 'ORD-88291',
+                    userId: 'demo_vip',
+                    userName: 'คุณชายวิเชียรมาศ (Demo)',
+                    date: '05/12/2026 14:20',
+                    items: [
+                        { productName: 'Netflix 4K Ultra HD', packageLabel: '30 วัน (หารจอ)', price: 139, code: 'Email: nf.demo@meowstream.vip | Pass: Demo#4K | จอ 2' }
+                    ],
+                    subtotal: 139,
+                    discountPercent: 10,
+                    discountAmount: 14,
+                    totalPaid: 125
+                }
+            ],
+            adminLogs: [
+                { time: '05/12/2026 10:00', admin: 'แอดมินมีมี่ (Admin 1)', action: 'เปิดระบบร้านค้า MeowStream Shop โทนพาสเทลพร้อมใช้งาน 100%' }
+            ]
+        };
+
+        // Runtime State
+        let appState = loadAppState();
+        let currentUserId = localStorage.getItem('MEOWSTREAM_CURRENT_USER') || 'demo_new';
+        let activeAdminKey = sessionStorage.getItem('MEOWSTREAM_ACTIVE_ADMIN') || null;
+        let cart = [];
+        let selectedCategory = 'all';
+        let authMode = 'login';
+
+        /* ---------------------------------------------------------------------
+           2. STORAGE HELPERS
+           --------------------------------------------------------------------- */
+        function loadAppState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_DATA));
+                    return JSON.parse(JSON.stringify(DEFAULT_DATA));
+                }
+                return JSON.parse(raw);
+            } catch (e) {
+                console.error('Storage error:', e);
+                return JSON.parse(JSON.stringify(DEFAULT_DATA));
+            }
+        }
+
+        function saveAppState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        }
+
+        function addAdminLog(actionText) {
+            const adminObj = activeAdminKey ? appState.admins[activeAdminKey] : { name: 'ระบบแอดมิน' };
+            const now = new Date();
+            const timeStr = now.toLocaleDateString('th-TH') + ' ' + now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+            appState.adminLogs.unshift({
+                time: timeStr,
+                admin: adminObj.name,
+                action: actionText
+            });
+            if (appState.adminLogs.length > 50) appState.adminLogs.pop();
+            saveAppState();
+        }
+
+        /* ---------------------------------------------------------------------
+           3. RANK & USER CALCULATIONS
+           --------------------------------------------------------------------- */
+        function getCurrentUser() {
+            if (!currentUserId) return null;
+            return appState.users.find(u => u.id === currentUserId) || null;
+        }
+
+        function getUserRank(user) {
+            const sortedRanks = [...appState.ranks].sort((a, b) => b.minSpend - a.minSpend);
+            if (!user) return sortedRanks[sortedRanks.length - 1];
+
+            // Check Manual Override by Admin first
+            if (user.manualRankId) {
+                const overridden = appState.ranks.find(r => r.id === user.manualRankId);
+                if (overridden) return overridden;
+            }
+
+            // Otherwise calculate from totalSpent
+            for (const rank of sortedRanks) {
+                if (user.totalSpent >= rank.minSpend) {
+                    return rank;
+                }
+            }
+            return sortedRanks[sortedRanks.length - 1];
+        }
+
+        function getNextRank(user) {
+            if (!user || user.manualRankId) return null;
+            const ascRanks = [...appState.ranks].sort((a, b) => a.minSpend - b.minSpend);
+            for (const rank of ascRanks) {
+                if (user.totalSpent < rank.minSpend) {
+                    return rank;
+                }
+            }
+            return null; // Max rank reached
+        }
+
+        /* ---------------------------------------------------------------------
+           4. THEME ENGINE
+           --------------------------------------------------------------------- */
+        function setTheme(themeName) {
+            appState.theme = themeName;
+            saveAppState();
+            document.body.setAttribute('data-theme', themeName);
+            
+            document.querySelectorAll('.theme-check').forEach(el => {
+                el.classList.toggle('hidden', el.getAttribute('data-theme-check') !== themeName);
+            });
+            document.getElementById('themeDropdown').classList.add('hidden');
+            showToast(`เปลี่ยนบรรยากาศร้านเป็นธีมพาสเทล "${getThemeLabel(themeName)}" แล้ว 🎀`, 'success');
+        }
+
+        function getThemeLabel(t) {
+            const map = {
+                berry: 'ชมพู-ม่วงพาสเทลละมุน',
+                mint: 'มิ้นท์-ฟ้าพาสเทลสดใส',
+                peach: 'พีช-ครีมวนิลา',
+                lavender: 'ลาเวนเดอร์-เลมอน'
+            };
+            return map[t] || t;
+        }
+
+        /* ---------------------------------------------------------------------
+           5. UI RENDERING (STOREFRONT)
+           --------------------------------------------------------------------- */
+        function renderAll() {
+            const validThemes = ['berry', 'mint', 'peach', 'lavender'];
+            if (!validThemes.includes(appState.theme)) {
+                appState.theme = 'berry';
+            }
+            document.body.setAttribute('data-theme', appState.theme);
+            document.querySelectorAll('.theme-check').forEach(el => {
+                el.classList.toggle('hidden', el.getAttribute('data-theme-check') !== appState.theme);
+            });
+
+            // Header Texts
+            document.getElementById('navShopName').textContent = appState.settings.shopName;
+            document.getElementById('shopAnnouncementText').textContent = appState.settings.announcement;
+
+            renderNavbarUser();
+            renderMemberBanner();
+            renderRankCards();
+            renderProducts();
+            updateBadges();
+        }
+
+        function renderNavbarUser() {
+            const container = document.getElementById('navUserSection');
+            const user = getCurrentUser();
+            if (!user) {
+                container.innerHTML = `
+                    <button onclick="openModal('authModal')" class="theme-btn-primary px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>เข้าสู่ระบบ</span>
+                    </button>
+                `;
+                return;
+            }
+            const rank = getUserRank(user);
+            container.innerHTML = `
+                <div class="flex items-center gap-1.5">
+                    <button onclick="openModal('authModal')" class="px-2.5 sm:px-3 py-1.5 rounded-xl theme-bg-soft border theme-border flex items-center gap-2 hover:opacity-90 transition" title="สลับบัญชีสมาชิก">
+                        <span class="text-base">${rank.icon}</span>
+                        <div class="text-left hidden sm:block">
+                            <div class="text-xs font-bold theme-text-primary leading-tight max-w-[110px] truncate">${user.name}</div>
+                            <div class="text-[10px] font-semibold theme-accent-text leading-tight">${rank.name} (-${rank.discount}%)</div>
+                        </div>
+                    </button>
+                    <button onclick="logoutUser()" class="p-2 rounded-xl theme-bg-soft border theme-border text-rose-500 hover:bg-rose-500/10 text-xs" title="ออกจากระบบ">
+                        <i class="fa-solid fa-power-off"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderMemberBanner() {
+            const container = document.getElementById('memberDashboardBanner');
+            const user = getCurrentUser();
+
+            if (!user) {
+                container.innerHTML = `
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <span class="theme-badge text-xs font-bold px-3 py-1 rounded-full inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-sparkles"></i> ยินดีต้อนรับสู่ ${appState.settings.shopName}
+                            </span>
+                            <h2 class="text-xl sm:text-2xl font-bold theme-text-primary">ดูหนัง ฟังเพลง พรีเมียม ราคาประหยัด ส่งรหัสทันที 24 ชม.</h2>
+                            <p class="text-xs sm:text-sm theme-text-secondary">เข้าสู่ระบบหรือสมัครสมาชิกฟรี เพื่อสะสมยอดซื้ออัปเกรดยศและรับส่วนลดสูงสุด 15% ทุกออเดอร์!</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5 shrink-0">
+                            <button onclick="openModal('authModal')" class="theme-btn-primary px-5 py-3 rounded-2xl text-sm font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-user-plus"></i> เข้าสู่ระบบ / สมัครสมาชิก
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const rank = getUserRank(user);
+            const nextRank = getNextRank(user);
+
+            let progressHtml = '';
+            if (user.manualRankId) {
+                progressHtml = `
+                    <div class="mt-3 p-3 rounded-2xl theme-bg-soft border theme-border flex items-center justify-between text-xs">
+                        <span class="font-semibold theme-text-primary"><i class="fa-solid fa-award text-amber-500 mr-1.5"></i> ยศพิเศษที่ได้รับการแต่งตั้งโดยแอดมิน (VIP Override)</span>
+                        <span class="font-bold theme-accent-text">รับส่วนลด ${rank.discount}% ทุกการสั่งซื้อ</span>
+                    </div>
+                `;
+            } else if (nextRank) {
+                const prevMin = rank.minSpend;
+                const targetMin = nextRank.minSpend;
+                const percent = Math.min(100, Math.max(5, Math.round(((user.totalSpent - prevMin) / (targetMin - prevMin)) * 100)));
+                const remaining = Math.max(0, targetMin - user.totalSpent);
+
+                progressHtml = `
+                    <div class="mt-4 space-y-1.5">
+                        <div class="flex items-center justify-between text-xs font-medium">
+                            <span class="theme-text-secondary">ความคืบหน้าสู่ยศ <strong class="theme-text-primary">${nextRank.icon} ${nextRank.name} (ลด ${nextRank.discount}%)</strong></span>
+                            <span class="theme-accent-text font-bold">ซื้อเพิ่มอีก ${remaining.toLocaleString()}฿</span>
+                        </div>
+                        <div class="w-full h-3 rounded-full theme-bg-soft overflow-hidden p-0.5 border theme-border">
+                            <div class="h-full rounded-full theme-btn-primary transition-all duration-500" style="width: ${percent}%"></div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                progressHtml = `
+                    <div class="mt-3 p-2.5 rounded-2xl theme-bg-soft border theme-border text-xs font-semibold theme-accent-text flex items-center gap-2">
+                        <i class="fa-solid fa-crown"></i> คุณอยู่ในระดับยศสูงสุดแล้ว! รับส่วนลดพิเศษ ${rank.discount}% ตลอดชีพ
+                    </div>
+                `;
+            }
+
+            container.innerHTML = `
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-2xl theme-bg-soft border-2 theme-border flex items-center justify-center text-4xl shadow-inner shrink-0">
+                            ${rank.icon}
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h2 class="text-lg sm:text-xl font-bold theme-text-primary">สวัสดีคุณ ${user.name}</h2>
+                                <span class="px-3 py-0.5 rounded-full text-xs font-bold shadow-sm border border-black/5" style="background-color: ${rank.pastelBg || rank.color}; color: ${rank.pastelText || '#ffffff'}">
+                                    ยศ: ${rank.name}
+                                </span>
+                            </div>
+                            <p class="text-xs sm:text-sm theme-text-secondary mt-0.5">
+                                ยอดซื้อสะสม: <strong class="theme-text-primary">${user.totalSpent.toLocaleString()}฿</strong> • 
+                                สิทธิพิเศษปัจจุบัน: <strong class="theme-accent-text">ส่วนลด ${rank.discount}% อัตโนมัติ</strong>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        <button onclick="openVaultModal()" class="px-4 py-2.5 rounded-xl theme-bg-soft border theme-border text-xs sm:text-sm font-semibold theme-text-primary hover:opacity-80 flex items-center gap-2">
+                            <i class="fa-solid fa-key theme-accent-text"></i> ดูรหัสที่ซื้อแล้ว
+                        </button>
+                    </div>
+                </div>
+                ${progressHtml}
+            `;
+        }
+
+        function renderRankCards() {
+            const container = document.getElementById('rankCardsContainer');
+            const user = getCurrentUser();
+            const currentRank = user ? getUserRank(user) : null;
+
+            container.innerHTML = appState.ranks.map(rank => {
+                const isCurrent = currentRank && currentRank.id === rank.id;
+                return `
+                    <div class="theme-card rounded-2xl p-3.5 sm:p-4 relative ${isCurrent ? 'ring-2 ring-offset-2 ring-pink-300' : ''}" style="background-color: ${rank.pastelBg ? rank.pastelBg + '55' : 'var(--bg-card)'}">
+                        ${isCurrent ? `<span class="absolute -top-2.5 right-3 theme-btn-primary text-[10px] font-bold px-2.5 py-0.5 rounded-full">ยศของคุณ</span>` : ''}
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="text-2xl">${rank.icon}</span>
+                            <div>
+                                <div class="text-sm font-bold theme-text-primary leading-tight">${rank.name}</div>
+                                <div class="text-[11px] theme-text-muted">ยอดสะสม ${rank.minSpend.toLocaleString()}฿+</div>
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t theme-border flex items-center justify-between text-xs">
+                            <span class="theme-text-secondary">ส่วนลดประจำยศ</span>
+                            <span class="font-bold text-xs px-2.5 py-0.5 rounded-full" style="background-color: ${rank.pastelBg || '#fce7f3'}; color: ${rank.pastelText || rank.color}">ลด ${rank.discount}%</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterCategory(cat) {
+            selectedCategory = cat;
+            document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+                const isMatch = btn.getAttribute('data-cat') === cat;
+                if (isMatch) {
+                    btn.className = 'cat-filter-btn active px-4 py-2 rounded-xl text-sm font-semibold theme-btn-primary shrink-0';
+                } else {
+                    btn.className = 'cat-filter-btn px-4 py-2 rounded-xl text-sm font-medium theme-bg-card border theme-border theme-text-primary shrink-0';
+                }
+            });
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const keyword = (document.getElementById('searchProductInput').value || '').toLowerCase().trim();
+            const user = getCurrentUser();
+            const discount = user ? getUserRank(user).discount : 0;
+
+            const filtered = appState.products.filter(p => {
+                const matchCat = selectedCategory === 'all' || p.category === selectedCategory;
+                const matchSearch = p.name.toLowerCase().includes(keyword) || p.description.toLowerCase().includes(keyword);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full theme-card rounded-3xl p-10 text-center">
+                        <div class="text-4xl mb-2">😿</div>
+                        <h3 class="text-lg font-bold theme-text-primary">ไม่พบแอปพลิเคชันที่ค้นหา</h3>
+                        <p class="text-sm theme-text-secondary">ลองค้นหาด้วยคำอื่น หรือเลือกหมวดหมู่ "ทั้งหมด"</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(prod => {
+                const stockCount = prod.stockCodes.length;
+                const minPrice = Math.min(...prod.packages.map(pk => pk.price));
+                const discountedMin = Math.round(minPrice * (1 - discount / 100));
+                const gradEnd = prod.colorEnd || '#e9d5ff';
+
+                return `
+                    <div class="theme-card rounded-3xl overflow-hidden flex flex-col justify-between group">
+                        <div>
+                            <!-- Top Pastel App Banner -->
+                            <div class="h-28 p-4 relative flex items-center justify-between text-slate-800 overflow-hidden" style="background: linear-gradient(135deg, ${prod.color}, ${gradEnd});">
+                                <div class="z-10">
+                                    ${prod.badge ? `<span class="inline-block px-2.5 py-0.5 rounded-full bg-white/75 backdrop-blur-sm text-slate-800 text-[11px] font-bold mb-1.5 shadow-sm">${prod.badge}</span>` : ''}
+                                    <h3 class="text-lg font-bold leading-tight text-slate-900">${prod.name}</h3>
+                                </div>
+                                <div class="w-12 h-12 rounded-2xl bg-white/60 backdrop-blur-md flex items-center justify-center text-2xl text-slate-800 shrink-0 z-10 shadow-sm group-hover:scale-110 transition">
+                                    <i class="${prod.icon || 'fa-solid fa-play'}"></i>
+                                </div>
+                                <i class="${prod.icon || 'fa-solid fa-play'} absolute -right-4 -bottom-4 text-7xl text-white opacity-35"></i>
+                            </div>
+
+                            <!-- Body -->
+                            <div class="p-4 space-y-3">
+                                <p class="text-xs theme-text-secondary line-clamp-2 min-h-[32px]">${prod.description}</p>
+                                
+                                <div class="flex items-center justify-between text-xs pt-1">
+                                    <span class="px-2.5 py-1 rounded-lg font-semibold ${stockCount > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                                        <i class="fa-solid ${stockCount > 0 ? 'fa-circle-check text-emerald-500' : 'fa-circle-xmark text-rose-500'} mr-1"></i>
+                                        ${stockCount > 0 ? `พร้อมส่ง ${stockCount} รหัส` : 'สินค้าหมดชั่วคราว'}
+                                    </span>
+                                    <span class="theme-text-muted">${prod.packages.length} แพ็กเกจ</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Footer Price & Action -->
+                        <div class="p-4 pt-0">
+                            <div class="p-3 rounded-2xl theme-bg-soft border theme-border flex items-center justify-between mb-3">
+                                <div>
+                                    <div class="text-[11px] theme-text-muted">เริ่มต้นเพียง</div>
+                                    <div class="flex items-baseline gap-1.5">
+                                        <span class="text-xl font-bold theme-accent-text">${discountedMin}฿</span>
+                                        ${discount > 0 ? `<span class="text-xs line-through theme-text-muted">${minPrice}฿</span>` : ''}
+                                    </div>
+                                </div>
+                                <button onclick="openProductOption('${prod.id}')" ${stockCount === 0 ? 'disabled' : ''} 
+                                    class="px-4 py-2.5 rounded-xl text-xs font-bold ${stockCount > 0 ? 'theme-btn-primary' : 'bg-slate-400/30 text-slate-400 cursor-not-allowed'}">
+                                    ${stockCount > 0 ? '<i class="fa-solid fa-cart-plus mr-1"></i> เลือกแพ็กเกจ' : 'หมดชั่วคราว'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* ---------------------------------------------------------------------
+           6. PRODUCT OPTIONS, CART & INSTANT DELIVERY CHECKOUT
+           --------------------------------------------------------------------- */
+        let selectedOptionProdId = null;
+        let selectedOptionPkgIdx = 0;
+
+        function openProductOption(prodId) {
+            const prod = appState.products.find(p => p.id === prodId);
+            if (!prod) return;
+            selectedOptionProdId = prodId;
+            selectedOptionPkgIdx = 0;
+            renderProductOptionModal();
+            openModal('productOptionModal');
+        }
+
+        function selectPackageIndex(idx) {
+            selectedOptionPkgIdx = idx;
+            renderProductOptionModal();
+        }
+
+        function renderProductOptionModal() {
+            const prod = appState.products.find(p => p.id === selectedOptionProdId);
+            if (!prod) return;
+            const user = getCurrentUser();
+            const rank = user ? getUserRank(user) : { discount: 0, name: 'บุคคลทั่วไป' };
+            const selectedPkg = prod.packages[selectedOptionPkgIdx];
+            const finalPrice = Math.round(selectedPkg.price * (1 - rank.discount / 100));
+
+            const content = document.getElementById('productOptionContent');
+            content.innerHTML = `
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white text-xl shadow" style="background-color: ${prod.color}">
+                        <i class="${prod.icon || 'fa-solid fa-play'}"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold theme-text-primary">${prod.name}</h3>
+                        <p class="text-xs text-emerald-500 font-semibold">สต็อกพร้อมส่งอัตโนมัติ: ${prod.stockCodes.length} รหัส</p>
+                    </div>
+                </div>
+
+                <div class="space-y-2 mb-5">
+                    <label class="block text-xs font-bold theme-text-secondary uppercase">เลือกแพ็กเกจและรูปแบบบัญชี</label>
+                    ${prod.packages.map((pkg, idx) => {
+                        const isSelected = idx === selectedOptionPkgIdx;
+                        const pkgFinal = Math.round(pkg.price * (1 - rank.discount / 100));
+                        return `
+                            <div onclick="selectPackageIndex(${idx})" class="p-3.5 rounded-2xl border cursor-pointer flex items-center justify-between transition ${isSelected ? 'border-2 border-pink-500 theme-bg-soft' : 'theme-border theme-bg-card hover:opacity-90'}">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-4 h-4 rounded-full border-2 flex items-center justify-center ${isSelected ? 'border-pink-500' : 'border-slate-400'}">
+                                        ${isSelected ? '<div class="w-2 h-2 rounded-full bg-pink-500"></div>' : ''}
+                                    </div>
+                                    <span class="text-sm font-semibold theme-text-primary">${pkg.label}</span>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-base font-bold theme-accent-text">${pkgFinal}฿</span>
+                                    ${rank.discount > 0 ? `<span class="block text-[10px] line-through theme-text-muted">${pkg.price}฿</span>` : ''}
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+
+                <div class="p-3.5 rounded-2xl theme-bg-soft border theme-border flex items-center justify-between mb-4">
+                    <div>
+                        <div class="text-xs theme-text-secondary">ยอดสุทธิหลังหักส่วนลดยศ (${rank.discount}%)</div>
+                        <div class="text-2xl font-bold theme-accent-text">${finalPrice}฿</div>
+                    </div>
+                    <button onclick="addSelectedToCart()" class="theme-btn-primary px-5 py-3 rounded-xl font-bold text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-basket-shopping"></i> เพิ่มลงตะกร้า
+                    </button>
+                </div>
+            `;
+        }
+
+        function addSelectedToCart() {
+            const prod = appState.products.find(p => p.id === selectedOptionProdId);
+            if (!prod) return;
+
+            // Check stock vs current cart count for this product
+            const inCartCount = cart.filter(c => c.productId === prod.id).length;
+            if (inCartCount >= prod.stockCodes.length) {
+                showToast(`ขออภัย สต็อกของ ${prod.name} เหลือเพียง ${prod.stockCodes.length} รหัสเท่านั้น`, 'error');
+                return;
+            }
+
+            const pkg = prod.packages[selectedOptionPkgIdx];
+            cart.push({
+                cartItemId: 'ci_' + Date.now() + Math.random(),
+                productId: prod.id,
+                productName: prod.name,
+                productColor: prod.color,
+                packageLabel: pkg.label,
+                price: pkg.price
+            });
+
+            updateBadges();
+            closeModal('productOptionModal');
+            showToast(`เพิ่ม "${prod.name} (${pkg.label})" ลงตะกร้าแล้ว! 🛒`, 'success');
+        }
+
+        function removeFromCart(cartItemId) {
+            cart = cart.filter(item => item.cartItemId !== cartItemId);
+            updateBadges();
+            renderCartModal();
+        }
+
+        function openCartModal() {
+            renderCartModal();
+            openModal('cartModal');
+        }
+
+        function renderCartModal() {
+            const body = document.getElementById('cartModalBody');
+            const user = getCurrentUser();
+            const rank = user ? getUserRank(user) : { name: 'ลูกค้าทั่วไป (ยังไม่ล็อกอิน)', discount: 0, icon: '🐾' };
+
+            if (cart.length === 0) {
+                body.innerHTML = `
+                    <div class="py-10 text-center space-y-3">
+                        <div class="text-5xl">🛒</div>
+                        <h4 class="text-base font-bold theme-text-primary">ตะกร้าสินค้าของคุณยังว่างอยู่</h4>
+                        <p class="text-xs theme-text-secondary">เลือกแอปดูหนังหรือฟังเพลงที่ต้องการจากหน้าร้านได้เลย!</p>
+                        <button onclick="closeModal('cartModal')" class="theme-btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold">
+                            เลือกดูสินค้า
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+            const discountAmount = Math.round(subtotal * (rank.discount / 100));
+            const finalTotal = subtotal - discountAmount;
+
+            body.innerHTML = `
+                <!-- Cart Items -->
+                <div class="space-y-2.5">
+                    ${cart.map(item => `
+                        <div class="p-3 rounded-2xl theme-bg-soft border theme-border flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-xl flex items-center justify-center text-white text-sm font-bold shrink-0" style="background-color: ${item.productColor}">
+                                    <i class="fa-solid fa-play"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-bold theme-text-primary">${item.productName}</div>
+                                    <div class="text-xs theme-text-secondary">${item.packageLabel}</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="text-sm font-bold theme-text-primary">${item.price}฿</span>
+                                <button onclick="removeFromCart('${item.cartItemId}')" class="text-rose-500 hover:bg-rose-500/10 w-7 h-7 rounded-lg flex items-center justify-center">
+                                    <i class="fa-solid fa-trash-can text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <!-- Summary -->
+                <div class="p-4 rounded-2xl theme-bg-soft border theme-border space-y-2 text-sm">
+                    <div class="flex justify-between theme-text-secondary">
+                        <span>ราคารวมสินค้า (${cart.length} รายการ)</span>
+                        <span>${subtotal.toLocaleString()}฿</span>
+                    </div>
+                    <div class="flex justify-between text-emerald-500 font-medium">
+                        <span>ส่วนลดตามยศ ${rank.icon} ${rank.name} (${rank.discount}%)</span>
+                        <span>-${discountAmount.toLocaleString()}฿</span>
+                    </div>
+                    <div class="border-t theme-border pt-2 flex justify-between text-base font-bold theme-text-primary">
+                        <span>ยอดชำระสุทธิ</span>
+                        <span class="text-xl theme-accent-text">${finalTotal.toLocaleString()}฿</span>
+                    </div>
+                </div>
+
+                <!-- Payment QR Box -->
+                <div class="p-4 rounded-2xl border-2 border-dashed theme-border text-center space-y-2">
+                    <div class="text-xs font-bold theme-text-primary uppercase">สแกน QR PromptPay เพื่อชำระเงินอัตโนมัติ</div>
+                    <div class="w-36 h-36 mx-auto bg-white p-2 rounded-2xl shadow-inner flex flex-col items-center justify-center border">
+                        <!-- SVG Vector QR Simulation -->
+                        <svg viewBox="0 0 100 100" class="w-full h-full text-slate-900">
+                            <rect x="5" y="5" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+                            <rect x="11" y="11" width="13" height="13" fill="currentColor"/>
+                            <rect x="70" y="5" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+                            <rect x="76" y="11" width="13" height="13" fill="currentColor"/>
+                            <rect x="5" y="70" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+                            <rect x="11" y="76" width="13" height="13" fill="currentColor"/>
+                            <rect x="40" y="10" width="8" height="8" fill="currentColor"/>
+                            <rect x="52" y="18" width="8" height="16" fill="currentColor"/>
+                            <rect x="10" y="42" width="16" height="8" fill="currentColor"/>
+                            <rect x="38" y="38" width="24" height="24" rx="4" fill="#ff4d94"/>
+                            <rect x="70" y="44" width="18" height="8" fill="currentColor"/>
+                            <rect x="42" y="72" width="12" height="18" fill="currentColor"/>
+                            <rect x="68" y="68" width="22" height="22" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="text-xs theme-text-secondary">
+                        พร้อมเพย์: <strong class="theme-text-primary">${appState.settings.promptPay}</strong> (${appState.settings.bankAccountName})
+                    </div>
+                </div>
+
+                ${!user ? `
+                    <div class="p-3 rounded-xl bg-amber-500/15 border border-amber-500/30 text-xs text-amber-600 dark:text-amber-400">
+                        <i class="fa-solid fa-circle-info mr-1"></i> แนะนำให้ <strong>เข้าสู่ระบบ</strong> ก่อนชำระเงินเพื่อสะสมยอดอัปยศอัตโนมัติ (หรือกดสั่งซื้อแบบไม่ล็อกอินได้ทันที)
+                    </div>
+                ` : ''}
+
+                <button onclick="processInstantCheckout()" class="w-full theme-btn-primary py-3.5 rounded-2xl font-bold text-base shadow-lg flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-circle-check"></i> ยืนยันการโอนเงิน & รับรหัสทันที
+                </button>
+            `;
+        }
+
+        function processInstantCheckout() {
+            if (cart.length === 0) return;
+
+            // Validate stock again
+            for (const item of cart) {
+                const prod = appState.products.find(p => p.id === item.productId);
+                const needed = cart.filter(c => c.productId === item.productId).length;
+                if (!prod || prod.stockCodes.length < needed) {
+                    showToast(`สินค้า ${item.productName} สต็อกไม่เพียงพอ กรุณาตรวจสอบตะกร้า`, 'error');
+                    return;
+                }
+            }
+
+            const user = getCurrentUser();
+            const oldRank = user ? getUserRank(user) : null;
+            const discountPercent = oldRank ? oldRank.discount : 0;
+
+            const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+            const discountAmount = Math.round(subtotal * (discountPercent / 100));
+            const totalPaid = subtotal - discountAmount;
+
+            // Pop stock codes and prepare delivered items
+            const deliveredItems = cart.map(item => {
+                const prod = appState.products.find(p => p.id === item.productId);
+                const assignedCode = prod.stockCodes.shift(); // Remove 1st code from stock
+                return {
+                    productName: item.productName,
+                    packageLabel: item.packageLabel,
+                    price: item.price,
+                    code: assignedCode || 'ติดต่อแอดมินเพื่อรับรหัสสำรอง'
+                };
+            });
+
+            // Create Order Record
+            const now = new Date();
+            const orderObj = {
+                id: 'ORD-' + Math.floor(10000 + Math.random() * 90000),
+                userId: user ? user.id : 'guest',
+                userName: user ? user.name : 'ลูกค้าทั่วไป (Guest)',
+                date: now.toLocaleDateString('th-TH') + ' ' + now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }),
+                items: deliveredItems,
+                subtotal,
+                discountPercent,
+                discountAmount,
+                totalPaid
+            };
+            appState.orders.unshift(orderObj);
+
+            // Update User Spend & Check Auto Rank Upgrade
+            let upgradedRank = null;
+            if (user) {
+                user.totalSpent += totalPaid;
+                const newRank = getUserRank(user);
+                if (oldRank && newRank.id !== oldRank.id && !user.manualRankId) {
+                    upgradedRank = newRank;
+                }
+            }
+
+            saveAppState();
+            cart = [];
+            closeModal('cartModal');
+            renderAll();
+
+            // Notify success & open Vault immediately so customer sees their codes
+            showToast(`ชำระเงินสำเร็จ! ระบบส่งรหัสเข้า "กล่องรับรหัส" แล้ว 🎉`, 'success');
+            if (upgradedRank) {
+                setTimeout(() => {
+                    showToast(`🎊 ยินดีด้วย! คุณเลื่อนยศเป็น "${upgradedRank.icon} ${upgradedRank.name}" รับส่วนลด ${upgradedRank.discount}% แล้ว!`, 'success');
+                }, 700);
+            }
+            setTimeout(() => openVaultModal(), 400);
+        }
+
+        /* ---------------------------------------------------------------------
+           7. PURCHASED CODES VAULT
+           --------------------------------------------------------------------- */
+        function openVaultModal() {
+            const body = document.getElementById('vaultModalBody');
+            const user = getCurrentUser();
+            const targetId = user ? user.id : 'guest';
+            const userOrders = appState.orders.filter(o => o.userId === targetId);
+
+            if (userOrders.length === 0) {
+                body.innerHTML = `
+                    <div class="py-10 text-center space-y-2">
+                        <div class="text-5xl">🔐</div>
+                        <h4 class="text-base font-bold theme-text-primary">ยังไม่มีประวัติการสั่งซื้อรหัส</h4>
+                        <p class="text-xs theme-text-secondary">เมื่อคุณสั่งซื้อแอปสตรีมมิ่ง รหัสเข้าใช้งานจะปรากฏที่นี่ทันทีอัตโนมัติ</p>
+                    </div>
+                `;
+            } else {
+                body.innerHTML = userOrders.map(ord => `
+                    <div class="p-4 rounded-2xl theme-bg-soft border theme-border space-y-3">
+                        <div class="flex items-center justify-between border-b theme-border pb-2">
+                            <div>
+                                <span class="text-xs font-bold theme-accent-text">${ord.id}</span>
+                                <span class="text-xs theme-text-muted ml-2">${ord.date}</span>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">
+                                ชำระแล้ว ${ord.totalPaid}฿
+                            </span>
+                        </div>
+                        <div class="space-y-2">
+                            ${ord.items.map((it, idx) => `
+                                <div class="p-3 rounded-xl theme-bg-card border theme-border space-y-1.5">
+                                    <div class="flex justify-between text-xs font-bold theme-text-primary">
+                                        <span>${it.productName} (${it.packageLabel})</span>
+                                        <span class="text-emerald-500">พร้อมใช้งาน</span>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-2 p-2 rounded-lg theme-bg-soft font-mono text-xs theme-text-primary">
+                                        <span class="break-all select-all">${it.code}</span>
+                                        <button onclick="copyText('${it.code.replace(/'/g, "\\'")}')" class="shrink-0 px-2.5 py-1 rounded-lg theme-btn-primary text-[11px] font-sans font-semibold">
+                                            <i class="fa-regular fa-copy"></i> คัดลอก
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `).join('');
+            }
+            openModal('vaultModal');
+        }
+
+        function updateBadges() {
+            document.getElementById('cartCountBadge').textContent = cart.length;
+            const user = getCurrentUser();
+            const targetId = user ? user.id : 'guest';
+            const orderCount = appState.orders.filter(o => o.userId === targetId).length;
+            const vaultBadge = document.getElementById('vaultBadgeCount');
+            if (orderCount > 0) {
+                vaultBadge.textContent = orderCount;
+                vaultBadge.classList.remove('hidden');
+            } else {
+                vaultBadge.classList.add('hidden');
+            }
+        }
+
+        /* ---------------------------------------------------------------------
+           8. CUSTOMER AUTHENTICATION
+           --------------------------------------------------------------------- */
+        function switchAuthMode(mode) {
+            authMode = mode;
+            const isReg = mode === 'register';
+            document.getElementById('regNameField').classList.toggle('hidden', !isReg);
+            document.getElementById('authNameInput').required = isReg;
+            document.getElementById('authSubmitBtn').textContent = isReg ? 'สมัครสมาชิก & เข้าใช้งาน' : 'เข้าสู่ระบบทันที';
+
+            document.getElementById('authTabLogin').className = !isReg
+                ? 'py-2 rounded-lg text-sm font-semibold theme-btn-primary'
+                : 'py-2 rounded-lg text-sm font-semibold theme-text-secondary';
+            document.getElementById('authTabRegister').className = isReg
+                ? 'py-2 rounded-lg text-sm font-semibold theme-btn-primary'
+                : 'py-2 rounded-lg text-sm font-semibold theme-text-secondary';
+        }
+
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('authEmailInput').value.trim();
+            const password = document.getElementById('authPassInput').value.trim();
+
+            if (authMode === 'register') {
+                const name = document.getElementById('authNameInput').value.trim() || 'สมาชิกเหมียวใหม่';
+                const exists = appState.users.find(u => u.email.toLowerCase() === email.toLowerCase());
+                if (exists) {
+                    showToast('อีเมลนี้ถูกใช้งานแล้ว กรุณาเข้าสู่ระบบ', 'error');
+                    return;
+                }
+                const newUser = {
+                    id: 'usr_' + Date.now(),
+                    name,
+                    email,
+                    password,
+                    totalSpent: 0,
+                    manualRankId: null
+                };
+                appState.users.push(newUser);
+                saveAppState();
+                currentUserId = newUser.id;
+                localStorage.setItem('MEOWSTREAM_CURRENT_USER', currentUserId);
+                closeModal('authModal');
+                renderAll();
+                showToast(`ยินดีต้อนรับคุณ ${name}! สมัครสมาชิกสำเร็จ 🐾`, 'success');
+            } else {
+                const found = appState.users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === password);
+                if (!found) {
+                    showToast('อีเมลหรือรหัสผ่านไม่ถูกต้อง (ลองกดบัญชีเดโม่ด้านล่างได้)', 'error');
+                    return;
+                }
+                currentUserId = found.id;
+                localStorage.setItem('MEOWSTREAM_CURRENT_USER', currentUserId);
+                closeModal('authModal');
+                renderAll();
+                showToast(`เข้าสู่ระบบสำเร็จ ยินดีต้อนรับ ${found.name}`, 'success');
+            }
+        }
+
+        function loginDemoUser(demoId) {
+            currentUserId = demoId;
+            localStorage.setItem('MEOWSTREAM_CURRENT_USER', currentUserId);
+            closeModal('authModal');
+            renderAll();
+            const u = getCurrentUser();
+            showToast(`เข้าสู่ระบบบัญชีเดโม่ "${u.name}" เรียบร้อย!`, 'success');
+        }
+
+        function logoutUser() {
+            currentUserId = '';
+            localStorage.setItem('MEOWSTREAM_CURRENT_USER', '');
+            renderAll();
+            showToast('ออกจากระบบสมาชิกแล้ว', 'info');
+        }
+
+        /* ---------------------------------------------------------------------
+           9. ADMIN SYSTEM (2 ADMINS + PASSCODE 180244)
+           --------------------------------------------------------------------- */
+        function openAdminAccess() {
+            if (activeAdminKey) {
+                switchView('admin');
+                return;
+            }
+            // Populate admin names in login modal
+            document.getElementById('loginAdmin1Label').textContent = appState.admins.admin1.name;
+            document.getElementById('loginAdmin1Sub').textContent = appState.admins.admin1.role;
+            document.getElementById('loginAdmin2Label').textContent = appState.admins.admin2.name;
+            document.getElementById('loginAdmin2Sub').textContent = appState.admins.admin2.role;
+            document.getElementById('adminPasscodeInput').value = '';
+            openModal('adminLoginModal');
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const code = document.getElementById('adminPasscodeInput').value.trim();
+            const selectedAdmin = document.querySelector('input[name="adminSelect"]:checked').value;
+
+            if (code !== ADMIN_PASSCODE) {
+                showToast('รหัสผ่านแอดมินไม่ถูกต้อง! (รหัสคือ 180244)', 'error');
+                return;
+            }
+
+            activeAdminKey = selectedAdmin;
+            sessionStorage.setItem('MEOWSTREAM_ACTIVE_ADMIN', activeAdminKey);
+            addAdminLog('เข้าสู่ระบบจัดการหลังบ้าน');
+            closeModal('adminLoginModal');
+            switchView('admin');
+            showToast(`เข้าสู่ระบบในนาม ${appState.admins[activeAdminKey].name} สำเร็จ`, 'success');
+        }
+
+        function switchAdminOperator() {
+            activeAdminKey = activeAdminKey === 'admin1' ? 'admin2' : 'admin1';
+            sessionStorage.setItem('MEOWSTREAM_ACTIVE_ADMIN', activeAdminKey);
+            addAdminLog('สลับผู้ดูแลระบบ');
+            renderAdminPanel();
+            showToast(`สลับผู้ดูแลเป็น ${appState.admins[activeAdminKey].name} แล้ว`, 'info');
+        }
+
+        function switchView(viewName) {
+            if (viewName === 'admin') {
+                document.getElementById('shopView').classList.add('hidden');
+                document.getElementById('adminView').classList.remove('hidden');
+                renderAdminPanel();
+            } else {
+                document.getElementById('adminView').classList.add('hidden');
+                document.getElementById('shopView').classList.remove('hidden');
+                renderAll();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('adminTab-' + tabName).classList.remove('hidden');
+
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                const isMatch = btn.getAttribute('data-tab') === tabName;
+                btn.className = isMatch
+                    ? 'admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold theme-btn-primary shrink-0'
+                    : 'admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-medium theme-bg-card border theme-border theme-text-primary shrink-0';
+            });
+        }
+
+        function renderAdminPanel() {
+            const currentAdmin = appState.admins[activeAdminKey] || appState.admins.admin1;
+            document.getElementById('activeAdminBadge').innerHTML = `<i class="fa-solid fa-circle text-[8px] text-emerald-500 mr-1"></i> ${currentAdmin.name} (${currentAdmin.role})`;
+
+            // Stats
+            const totalRevenue = appState.orders.reduce((sum, o) => sum + o.totalPaid, 0);
+            const totalStock = appState.products.reduce((sum, p) => sum + p.stockCodes.length, 0);
+
+            document.getElementById('adminStatsGrid').innerHTML = `
+                <div class="theme-card rounded-2xl p-4">
+                    <div class="text-xs theme-text-muted">ยอดขายรวมทั้งหมด</div>
+                    <div class="text-2xl font-bold text-emerald-500 mt-1">${totalRevenue.toLocaleString()}฿</div>
+                </div>
+                <div class="theme-card rounded-2xl p-4">
+                    <div class="text-xs theme-text-muted">จำนวนคำสั่งซื้อ</div>
+                    <div class="text-2xl font-bold theme-text-primary mt-1">${appState.orders.length} ออเดอร์</div>
+                </div>
+                <div class="theme-card rounded-2xl p-4">
+                    <div class="text-xs theme-text-muted">สต็อกรหัสพร้อมส่ง</div>
+                    <div class="text-2xl font-bold theme-accent-text mt-1">${totalStock} รหัส</div>
+                </div>
+                <div class="theme-card rounded-2xl p-4">
+                    <div class="text-xs theme-text-muted">สมาชิกในระบบ</div>
+                    <div class="text-2xl font-bold text-amber-500 mt-1">${appState.users.length} คน</div>
+                </div>
+            `;
+
+            // Products Table
+            document.getElementById('adminProductsTableBody').innerHTML = appState.products.map(p => `
+                <tr class="hover:bg-black/5">
+                    <td class="py-3 px-3 font-bold theme-text-primary">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-3 h-3 rounded-full shrink-0" style="background-color:${p.color}"></span>
+                            <span>${p.name}</span>
+                        </div>
+                    </td>
+                    <td class="py-3 px-3 text-xs theme-text-secondary">${p.category}</td>
+                    <td class="py-3 px-3 text-xs theme-text-secondary">
+                        ${p.packages.map(pk => `${pk.label}: <strong>${pk.price}฿</strong>`).join(' | ')}
+                    </td>
+                    <td class="py-3 px-3">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${p.stockCodes.length > 0 ? 'bg-emerald-500/15 text-emerald-500' : 'bg-rose-500/15 text-rose-500'}">
+                            ${p.stockCodes.length} รหัส
+                        </span>
+                    </td>
+                    <td class="py-3 px-3 text-right space-x-1">
+                        <button onclick="openProductEditorModal('${p.id}')" class="px-3 py-1.5 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 text-xs font-semibold hover:opacity-80">
+                            <i class="fa-solid fa-pen-to-square"></i> แก้ไข/เติมรหัส
+                        </button>
+                        <button onclick="deleteProductAdmin('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-500 text-xs font-semibold hover:opacity-80">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Members & Rank Override Table
+            document.getElementById('adminMembersTableBody').innerHTML = appState.users.map(u => {
+                const currentRank = getUserRank(u);
+                return `
+                    <tr>
+                        <td class="py-3 px-3">
+                            <div class="font-bold theme-text-primary">${u.name}</div>
+                            <div class="text-xs theme-text-muted">${u.email}</div>
+                        </td>
+                        <td class="py-3 px-3 font-bold theme-text-primary">${u.totalSpent.toLocaleString()}฿</td>
+                        <td class="py-3 px-3">
+                            <span class="px-2.5 py-1 rounded-full text-xs font-bold border border-black/5" style="background-color:${currentRank.pastelBg || currentRank.color}; color:${currentRank.pastelText || '#ffffff'}">
+                                ${currentRank.icon} ${currentRank.name} (-${currentRank.discount}%)
+                            </span>
+                            ${u.manualRankId ? '<span class="block text-[10px] text-amber-600 mt-0.5">*แอดมินปรับยศให้</span>' : ''}
+                        </td>
+                        <td class="py-3 px-3">
+                            <select onchange="overrideMemberRank('${u.id}', this.value)" class="px-2.5 py-1.5 rounded-xl theme-bg-soft border theme-border text-xs font-semibold theme-text-primary">
+                                <option value="auto" ${!u.manualRankId ? 'selected' : ''}>อัตโนมัติตามยอดซื้อ</option>
+                                ${appState.ranks.map(r => `
+                                    <option value="${r.id}" ${u.manualRankId === r.id ? 'selected' : ''}>บังคับยศ: ${r.icon} ${r.name} (-${r.discount}%)</option>
+                                `).join('')}
+                            </select>
+                        </td>
+                        <td class="py-3 px-3 text-right">
+                            <button onclick="addSpendBonus('${u.id}', 500)" class="px-2.5 py-1.5 rounded-lg theme-bg-soft border theme-border text-xs font-semibold theme-text-primary hover:opacity-80">
+                                +500฿ ยอดสะสม
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Orders List
+            document.getElementById('adminOrdersList').innerHTML = appState.orders.map(o => `
+                <div class="p-3.5 rounded-2xl theme-bg-soft border theme-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                    <div>
+                        <div class="font-bold theme-text-primary">${o.id} • ลูกค้า: ${o.userName} <span class="theme-text-muted font-normal">(${o.date})</span></div>
+                        <div class="theme-text-secondary mt-0.5">รายการ: ${o.items.map(i => `${i.productName} [${i.packageLabel}]`).join(', ')}</div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <div class="font-bold text-sm text-emerald-500">+${o.totalPaid}฿</div>
+                        <div class="theme-text-muted">ส่วนลดยศ ${o.discountPercent}% (-${o.discountAmount}฿)</div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Settings Form Values
+            document.getElementById('setShopName').value = appState.settings.shopName;
+            document.getElementById('setDefaultTheme').value = appState.theme || 'berry';
+            document.getElementById('setAnnouncement').value = appState.settings.announcement;
+            document.getElementById('setPromptPay').value = appState.settings.promptPay;
+            document.getElementById('setBankAccountName').value = appState.settings.bankAccountName;
+
+            document.getElementById('setAdmin1Name').value = appState.admins.admin1.name;
+            document.getElementById('setAdmin1Role').value = appState.admins.admin1.role;
+            document.getElementById('setAdmin2Name').value = appState.admins.admin2.name;
+            document.getElementById('setAdmin2Role').value = appState.admins.admin2.role;
+
+            // Rank Settings Inputs
+            document.getElementById('adminRankSettingsList').innerHTML = appState.ranks.map((r, idx) => `
+                <div class="grid grid-cols-12 gap-2 items-center p-2 rounded-xl theme-bg-soft border theme-border text-xs">
+                    <div class="col-span-5 font-bold theme-text-primary">${r.icon} ${r.name}</div>
+                    <div class="col-span-4">
+                        <span class="text-[10px] theme-text-muted block">ยอดขั้นต่ำ (฿)</span>
+                        <input type="number" id="rankMin_${idx}" value="${r.minSpend}" class="w-full px-2 py-1 rounded-lg theme-bg-card border theme-border theme-text-primary">
+                    </div>
+                    <div class="col-span-3">
+                        <span class="text-[10px] theme-text-muted block">ลด (%)</span>
+                        <input type="number" id="rankDisc_${idx}" value="${r.discount}" max="90" class="w-full px-2 py-1 rounded-lg theme-bg-card border theme-border theme-text-primary">
+                    </div>
+                </div>
+            `).join('');
+
+            // Admin Logs
+            document.getElementById('adminLogsContainer').innerHTML = appState.adminLogs.map(log => `
+                <div class="p-2 rounded-xl theme-bg-soft border theme-border flex items-start justify-between gap-2">
+                    <div>
+                        <span class="font-bold text-amber-500">${log.admin}:</span>
+                        <span class="theme-text-primary">${log.action}</span>
+                    </div>
+                    <span class="text-[10px] theme-text-muted shrink-0">${log.time}</span>
+                </div>
+            `).join('');
+        }
+
+        /* ---------------------------------------------------------------------
+           10. ADMIN ACTIONS (CRUD PRODUCTS, RANK OVERRIDE, SETTINGS)
+           --------------------------------------------------------------------- */
+        function openProductEditorModal(prodId = null) {
+            const isEdit = Boolean(prodId);
+            document.getElementById('productEditorTitle').textContent = isEdit ? 'แก้ไขสินค้า & เติมสต็อกรหัส' : 'เพิ่มแอปสตรีมมิ่งใหม่';
+            document.getElementById('editProdId').value = prodId || '';
+
+            if (isEdit) {
+                const p = appState.products.find(item => item.id === prodId);
+                document.getElementById('editProdName').value = p.name;
+                document.getElementById('editProdCat').value = p.category;
+                document.getElementById('editProdColor').value = p.color;
+                document.getElementById('editProdBadge').value = p.badge || '';
+                document.getElementById('editProdDesc').value = p.description;
+                document.getElementById('price1d').value = p.packages[0]?.price || 19;
+                document.getElementById('price7d').value = p.packages[1]?.price || 59;
+                document.getElementById('price30d').value = p.packages[2]?.price || 129;
+                document.getElementById('price30dPrivate').value = p.packages[3]?.price || 299;
+                document.getElementById('editProdStock').value = p.stockCodes.join('\n');
+            } else {
+                document.getElementById('productEditorForm').reset();
+                document.getElementById('editProdColor').value = '#ff4d94';
+            }
+            openModal('productEditorModal');
+        }
+
+        function saveProductFromAdmin(e) {
+            e.preventDefault();
+            const prodId = document.getElementById('editProdId').value;
+            const name = document.getElementById('editProdName').value.trim();
+            const category = document.getElementById('editProdCat').value;
+            const color = document.getElementById('editProdColor').value;
+            const badge = document.getElementById('editProdBadge').value.trim();
+            const description = document.getElementById('editProdDesc').value.trim();
+
+            const packages = [
+                { id: 'p1', label: '1 วัน (หารจอ)', price: Number(document.getElementById('price1d').value) },
+                { id: 'p2', label: '7 วัน (หารจอ)', price: Number(document.getElementById('price7d').value) },
+                { id: 'p3', label: '30 วัน (หารจอ)', price: Number(document.getElementById('price30d').value) },
+                { id: 'p4', label: '30 วัน (จอส่วนตัว VIP)', price: Number(document.getElementById('price30dPrivate').value) }
+            ];
+
+            const stockLines = document.getElementById('editProdStock').value
+                .split('\n')
+                .map(line => line.trim())
+                .filter(line => line.length > 0);
+
+            if (prodId) {
+                const idx = appState.products.findIndex(p => p.id === prodId);
+                if (idx !== -1) {
+                    appState.products[idx] = {
+                        ...appState.products[idx],
+                        name, category, color, badge, description, packages,
+                        stockCodes: stockLines
+                    };
+                    addAdminLog(`แก้ไขสินค้า "${name}" (สต็อก ${stockLines.length} รหัส)`);
+                }
+            } else {
+                appState.products.unshift({
+                    id: 'prod_' + Date.now(),
+                    name, category, color,
+                    icon: 'fa-solid fa-play',
+                    badge, description, packages,
+                    stockCodes: stockLines
+                });
+                addAdminLog(`เพิ่มสินค้าใหม่ "${name}" (สต็อก ${stockLines.length} รหัส)`);
+            }
+
+            saveAppState();
+            closeModal('productEditorModal');
+            renderAdminPanel();
+            showToast(`บันทึกข้อมูล "${name}" เรียบร้อยแล้ว!`, 'success');
+        }
+
+        function deleteProductAdmin(prodId) {
+            const prod = appState.products.find(p => p.id === prodId);
+            if (!prod) return;
+            appState.products = appState.products.filter(p => p.id !== prodId);
+            addAdminLog(`ลบสินค้า "${prod.name}" ออกจากร้าน`);
+            saveAppState();
+            renderAdminPanel();
+            showToast(`ลบสินค้า "${prod.name}" แล้ว`, 'info');
+        }
+
+        function overrideMemberRank(userId, rankVal) {
+            const user = appState.users.find(u => u.id === userId);
+            if (!user) return;
+            user.manualRankId = rankVal === 'auto' ? null : rankVal;
+            const newR = getUserRank(user);
+            addAdminLog(`ปรับยศลูกค้า "${user.name}" เป็น ${rankVal === 'auto' ? 'อัตโนมัติ' : newR.name}`);
+            saveAppState();
+            renderAdminPanel();
+            showToast(`อัปเดตยศของ ${user.name} เป็น "${newR.name}" แล้ว!`, 'success');
+        }
+
+        function addSpendBonus(userId, amount) {
+            const user = appState.users.find(u => u.id === userId);
+            if (!user) return;
+            user.totalSpent += amount;
+            addAdminLog(`เพิ่มยอดสะสม +${amount}฿ ให้ลูกค้า "${user.name}"`);
+            saveAppState();
+            renderAdminPanel();
+            showToast(`เพิ่มยอดสะสมให้ ${user.name} เรียบร้อย`, 'success');
+        }
+
+        function saveStoreSettings() {
+            appState.settings.shopName = document.getElementById('setShopName').value.trim() || 'MeowStream Shop';
+            const chosenTheme = document.getElementById('setDefaultTheme').value;
+            if (chosenTheme) {
+                appState.theme = chosenTheme;
+                document.body.setAttribute('data-theme', chosenTheme);
+            }
+            appState.settings.announcement = document.getElementById('setAnnouncement').value.trim();
+            appState.settings.promptPay = document.getElementById('setPromptPay').value.trim();
+            appState.settings.bankAccountName = document.getElementById('setBankAccountName').value.trim();
+
+            appState.ranks.forEach((r, idx) => {
+                r.minSpend = Number(document.getElementById(`rankMin_${idx}`).value) || 0;
+                r.discount = Number(document.getElementById(`rankDisc_${idx}`).value) || 0;
+            });
+
+            addAdminLog('บันทึกการตั้งค่าร้านค้า ธีมพาสเทล และอัตราส่วนลดยศ');
+            saveAppState();
+            renderAdminPanel();
+            showToast('บันทึกการตั้งค่าร้านค้าสำเร็จ! มีผลหน้าร้านทันที', 'success');
+        }
+
+        function saveAdminProfiles() {
+            appState.admins.admin1.name = document.getElementById('setAdmin1Name').value.trim() || 'แอดมิน 1';
+            appState.admins.admin1.role = document.getElementById('setAdmin1Role').value.trim() || 'ผู้ดูแลระบบ';
+            appState.admins.admin2.name = document.getElementById('setAdmin2Name').value.trim() || 'แอดมิน 2';
+            appState.admins.admin2.role = document.getElementById('setAdmin2Role').value.trim() || 'ผู้ดูแลสต็อก';
+
+            addAdminLog('อัปเดตข้อมูลโปรไฟล์แอดมินทั้ง 2 คน');
+            saveAppState();
+            renderAdminPanel();
+            showToast('บันทึกข้อมูลแอดมินทั้ง 2 คนเรียบร้อย!', 'success');
+        }
+
+        function clearAdminLogs() {
+            appState.adminLogs = [];
+            saveAppState();
+            renderAdminPanel();
+        }
+
+        /* ---------------------------------------------------------------------
+           11. UTILITIES (MODALS, TOAST, CLIPBOARD)
+           --------------------------------------------------------------------- */
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function toggleDropdown(id) {
+            document.getElementById(id).classList.toggle('hidden');
+        }
+
+        function copyText(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('คัดลอกรหัสเข้าใช้งานลงคลิปบอร์ดแล้ว! 📋', 'success');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-rose-600 text-white',
+                info: 'bg-slate-800 text-white'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-exclamation',
+                info: 'fa-circle-info'
+            };
+
+            toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-medium pointer-events-auto transition-all duration-300 transform translate-y-2 opacity-0`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type]} text-base"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+
+        // Close dropdown when clicking outside
+        window.addEventListener('click', (e) => {
+            if (!e.target.closest('#themeMenuBtn') && !e.target.closest('#themeDropdown')) {
+                document.getElementById('themeDropdown').classList.add('hidden');
+            }
+        });
+
+        // Initialize Application
+        window.onload = function () {
+            renderAll();
+        };
+    </script>
+</body>
+</html>
